@@ -4,3 +4,12 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .DS_Store
+
+# checkpoints and run output (never committed)
+*.ckpt.json
+checkpoints/
+runs/
+ck.json
+whole.json
+resumed.txt
+whole.txt
