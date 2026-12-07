@@ -1,0 +1,15 @@
+[project]
+name = "shoplearn"
+version = "1.0.0"
+description = "Lab 08 (CSS4007, Narxoz): the Lab 07 Q-learning shop as a program that checkpoints and resumes"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["numpy"]
+
+# Dependencies are pinned in requirements.txt (install with: pip install -r requirements.txt).
+# The program runs from the repository root without being installed: python -m shoplearn.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
