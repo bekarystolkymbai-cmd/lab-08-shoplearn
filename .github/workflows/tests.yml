@@ -31,5 +31,22 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Check lab08_core.py is the supplied file
+        run: >
+          python -c "import hashlib, sys;
+          h = hashlib.sha256(open('lab08_core.py', 'rb').read()).hexdigest();
+          sys.exit(h != '35e05284eb554b818345b8683769913d7921302636efbdabadbc6a6c59867d4d')"
+
       - name: Run the tests
         run: python -m pytest -q
+
+      - name: Smoke-run the program as the README describes
+        run: |
+          python -m shoplearn train --fee 200 --days 1000 --seed 0 --out ck.json
+          python -m shoplearn train --fee 200 --days 2000 --seed 0 --resume ck.json --out ck.json
+          python -m shoplearn train --fee 200 --days 3000 --seed 0 --out whole.json
+          python -m shoplearn evaluate ck.json | tee resumed.txt
+          python -m shoplearn evaluate whole.json > whole.txt
+          diff resumed.txt whole.txt
+          python -m shoplearn compare --fee 200 --days 3000 --n-seeds 3
+          if python -m shoplearn evaluate missing.json; then exit 1; fi
